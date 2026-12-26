@@ -1,0 +1,30 @@
+name: Clean & Audit CRM CSV
+
+on:
+  workflow_dispatch:
+    inputs:
+      csv_path:
+        description: "Path to input CSV"
+        required: false
+        default: "samples/dirty_crm.csv"
+
+permissions:
+  contents: read
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run ETL pipeline
+        env:
+          CSV_PATH: ${{ inputs.csv_path || 'samples/dirty_crm.csv' }}
+        run: |
+          PYTHONPATH=src python -m data_etl.cli --input "$CSV_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cleaned-crm-artifacts
+          path: output/

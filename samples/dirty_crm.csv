@@ -1,0 +1,6 @@
+name,email,phone,company,stage
+"  ada lovelace ",ADA@ANALYTICAL.IO,(415) 555-0101,Analytical Engines Inc,Qualified Lead
+"Ada Lovelace",ada@analytical.io,4155550101,Analytical Engines Inc,Qualified Lead
+"grace hopper",grace@navy.mil,212.555.0199,US Navy,New
+"Bad Record",not-an-email,555-0000,Unknown Co,new
+"  ",missing@example.com,8005551234,Acme Health,Follow Up
